@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.9.2 - 2026-12-19
+
+### Added
+- A Windows 98 online guide with direct links to Minesweeper, Solitaire and Paint. The desktop introduction and guide are available before JavaScript loads and through Help.
+- Page-specific search and social metadata, linked WebSite, WebApplication and WebPage structured data, and browser checks for public HTML, indexing rules and navigation.
+
+### Changed
+- Updated Next.js and eslint-config-next to 16.5.3, Postgres.js to 4.3.0, ioredis to 6.2.0, Tailwind CSS to 4.3.5, Playwright to 1.66.1, ESLint to 10.17.0 and related development dependencies.
+- Refreshed the sitemap and made taskbar shortcuts scrollable on narrow screens.
+
 ## 3.9.1 - 2026-11-04
 
 ### Changed

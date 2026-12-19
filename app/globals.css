@@ -215,6 +215,15 @@ input[type="radio"]:disabled:checked::after {
   min-height: 0;
 }
 
+.taskbar-strip {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.taskbar-strip::-webkit-scrollbar {
+  display: none;
+}
+
 .win-button:active,
 .win-button[aria-pressed="true"],
 .win-button.active {

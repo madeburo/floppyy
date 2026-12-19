@@ -8,18 +8,18 @@ Mostly.
 
 > The web you grew up on.
 
-![Floppyy](https://img.shields.io/badge/Floppyy-v3.9.1-008080?style=flat-square)
+![Floppyy](https://img.shields.io/badge/Floppyy-v3.9.2-008080?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?style=flat-square&logo=typescript)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react)
 
 ## What is Floppyy?
 
-Floppyy is a retro computer in your browser.
+Floppyy is a free Windows 98 desktop simulator in your browser.
 
 It brings back the feeling of old desktop systems, pixel windows, floppy disks, BIOS boot screens, Winamp vibes, classic games, and the early web — rebuilt as a playful browser experience.
 
-Not an emulator.
+It recreates the desktop without booting Windows or running arbitrary Windows executables. The bundled DOS games use DOSBox separately.
 
 Not a productivity tool.
 
@@ -95,7 +95,7 @@ Floppyy occasionally fights back. A few things to try — the full list lives in
 
 ## Tech Stack
 
-- **Next.js 16.4.5** — App Router, Turbopack
+- **Next.js 16.5.3** — App Router, Turbopack
 - **React 19.3.1** — concurrent features
 - **TypeScript 6.0** — strict type safety
 - **Tailwind CSS 4.3** — utility-first styling + custom Win98 CSS
@@ -139,6 +139,12 @@ npm audit
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Search and Discovery
+
+The desktop introduction and the [Windows 98 online guide](https://www.floppyy.com/windows-98-online) are readable without JavaScript. After startup, the introduction is available from the taskbar Help icon. The guide links back to the desktop and can launch Minesweeper, Solitaire or Paint using URL fragments. The desktop itself requires JavaScript.
+
+Keep the public URLs in `app/sitemap.ts` in sync with page canonicals and update each modification date only when its content changes. After deployment, verify `https://www.floppyy.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Inspect both URLs and track search impressions and AI citations separately.
 
 ## Personal Files
 

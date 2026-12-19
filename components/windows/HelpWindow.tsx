@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import type { WindowComponentProps } from "@/lib/windows";
 import { SHORT_VERSION } from "@/lib/version";
+import { GUIDE_PATH } from "@/lib/site";
 
 type Topic = {
   id: string;
@@ -65,7 +66,9 @@ export function HelpWindow({ openWindow }: WindowComponentProps) {
             Use the list on the left to learn the basics, discover keyboard shortcuts, and pick up a
             few tips. When in doubt, just start double-clicking things.
           </p>
-          <p className="text-[#000080]">Tip: almost every icon does something. Go explore.</p>
+          <a href={GUIDE_PATH} target="_blank" rel="noopener" className="cursor-hand text-[#0000bb] underline">
+            Windows 98 online: simulator or emulator?
+          </a>
         </div>
       ),
     },

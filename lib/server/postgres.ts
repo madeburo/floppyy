@@ -1,8 +1,8 @@
-import postgres from "postgres";
+import postgres, { type Sql } from "postgres";
 
-let sql: postgres.Sql | null = null;
+let sql: Sql | null = null;
 
-export function getSql(): postgres.Sql | null {
+export function getSql(): Sql | null {
   if (!process.env.DATABASE_URL) return null;
   sql ??= postgres(process.env.DATABASE_URL, {
     max: 5,

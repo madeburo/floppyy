@@ -1,4 +1,4 @@
-import type postgres from "postgres";
+import type { Sql } from "postgres";
 import { getSql, isPersistent as dbIsPersistent } from "@/lib/server/postgres";
 import {
   DEFAULT_PAGE_SIZE,
@@ -33,7 +33,7 @@ function clampLimit(limit?: number): number {
 // ── Postgres store ────────────────────────────────────────────────────────
 let schemaReady: Promise<void> | null = null;
 
-function ensureSchema(client: postgres.Sql): Promise<void> {
+function ensureSchema(client: Sql): Promise<void> {
   if (process.env.FLOPPYY_DISABLE_RUNTIME_SCHEMA_SYNC === "1") return Promise.resolve();
   if (!schemaReady) {
     schemaReady = (async () => {

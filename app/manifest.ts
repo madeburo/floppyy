@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { DESKTOP_DESCRIPTION } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Floppyy - The web you grew up on",
     short_name: "Floppyy",
-    description:
-      "Floppyy is a retro computer in your browser. A browser desktop built on pure nostalgia.",
+    description: DESKTOP_DESCRIPTION,
     start_url: "/",
     id: "/",
     display: "standalone",

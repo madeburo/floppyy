@@ -206,7 +206,8 @@ function readStoredIconPositions(): Record<string, IconPosition> {
   }
 }
 
-export default function Desktop() {
+export default function Desktop({ onStart }: { onStart: (started: boolean) => void }) {
+  useEffect(() => { onStart(true); }, [onStart]);
   const [booted, setBooted] = useState(false);
   const [bootMode, setBootMode] = useState<BootMode>("normal");
   const [dialupDone, setDialupDone] = useState(false);
@@ -805,6 +806,12 @@ export default function Desktop() {
           setBootMode(mode);
           setBooted(true);
           setPendingStartup(true);
+          const app = window.location.hash.slice(1);
+          if (mode === "normal" && (app === "minesweeper" || app === "solitaire" || app === "paint")) {
+            const restored = wm.windows.find((item) => item.id === app);
+            if (restored) wm.focusWindow(restored.instanceId);
+            else openWindow(app);
+          }
         }}
         playSound={playSound}
       />

@@ -51,7 +51,7 @@ export function Taskbar({ windows, activeId, startOpen, internetConnected, muted
 
       <div className="h-[22px] w-[2px] flex-shrink-0" style={{ borderLeft: "1px solid #808080", borderRight: "1px solid #ffffff" }} />
 
-      <div className="flex items-center gap-[2px] pr-[4px]">
+      <div className="taskbar-strip flex items-center gap-[2px] pr-[4px] max-[380px]:max-w-[68px] [&>button]:shrink-0">
         <button
           className="flex h-[20px] w-[20px] items-center justify-center hover:bg-white/20 active:translate-x-px active:translate-y-px"
           title="Show Desktop"
@@ -91,7 +91,7 @@ export function Taskbar({ windows, activeId, startOpen, internetConnected, muted
 
       <div className="h-[22px] w-[2px] flex-shrink-0" style={{ borderLeft: "1px solid #808080", borderRight: "1px solid #ffffff" }} />
 
-      <div className="flex min-w-0 flex-1 gap-[2px] overflow-hidden">
+      <div className="taskbar-strip flex min-w-0 flex-1 gap-[2px]">
         {windows.map((window) => (
           <button
             key={window.instanceId}
@@ -107,6 +107,14 @@ export function Taskbar({ windows, activeId, startOpen, internetConnected, muted
         ))}
       </div>
 
+      <button
+        className="flex size-[22px] shrink-0 items-center justify-center hover:bg-white/30"
+        popoverTarget="desktop-info"
+        aria-label="About this desktop"
+        title="About this desktop"
+      >
+        <FloppyyIcon type="help" size={16} />
+      </button>
       <SystemTray
         internetConnected={internetConnected}
         muted={muted}
